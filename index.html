@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Northstar helps ambitious teams turn ideas into momentum." />
+  <title>Northstar — Make progress visible</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --ink:#132217; --muted:#647065; --paper:#fbfaf6; --line:#e8e6df; --green:#173d2c; --lime:#d9f871; --sand:#f1eee5; --orange:#f3aa65; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:Manrope, Arial, sans-serif; }
+    a { color:inherit; text-decoration:none; }
+    .wrap { width:min(1120px, calc(100% - 48px)); margin:auto; }
+    .eyebrow { display:inline-flex; gap:8px; align-items:center; font:500 11px/1 "DM Mono", monospace; text-transform:uppercase; letter-spacing:.08em; color:#4c5c50; }
+    .eyebrow::before { content:""; height:7px; width:7px; border-radius:50%; background:var(--orange); }
+    header { position:sticky; top:0; z-index:3; background:rgba(251,250,246,.88); backdrop-filter:blur(12px); border-bottom:1px solid rgba(232,230,223,.75); }
+    .nav { height:76px; display:flex; align-items:center; justify-content:space-between; }
+    .brand { font-weight:800; letter-spacing:-.06em; font-size:24px; }
+    .brand span { display:inline-block; width:11px; height:11px; margin-left:3px; background:var(--lime); border-radius:50%; }
+    .links { display:flex; align-items:center; gap:26px; color:#526056; font-size:13px; font-weight:700; }
+    .nav-cta, .button { display:inline-flex; align-items:center; justify-content:center; gap:9px; background:var(--green); color:white; border:0; border-radius:999px; padding:13px 19px; font:700 13px/1 Manrope, sans-serif; cursor:pointer; transition:.2s transform,.2s background; }
+    .nav-cta { padding:11px 16px; }
+    .button:hover, .nav-cta:hover { transform:translateY(-2px); background:#245a40; }
+    .hero { padding:92px 0 76px; overflow:hidden; }
+    .hero-grid { display:grid; grid-template-columns:1.12fr .88fr; align-items:center; gap:60px; }
+    h1 { max-width:670px; margin:20px 0; font-size:clamp(48px, 6.2vw, 82px); line-height:1.02; letter-spacing:-.075em; }
+    .hero p { max-width:520px; color:var(--muted); font-size:17px; line-height:1.7; }
+    .hero-actions { display:flex; gap:12px; margin-top:30px; align-items:center; }
+    .button.alt { background:transparent; border:1px solid #c8cdc6; color:var(--ink); }
+    .button.alt:hover { background:white; }
+    .hero-card { background:var(--green); border-radius:26px; padding:26px; box-shadow:17px 18px 0 var(--lime); color:white; transform:rotate(2deg); }
+    .card-top { display:flex; justify-content:space-between; color:#b9c8bd; font:11px "DM Mono", monospace; }
+    .progress { margin:46px 0 24px; }
+    .progress h3 { font-size:25px; letter-spacing:-.04em; margin:0 0 20px; }
+    .meter { height:11px; background:#446151; border-radius:20px; overflow:hidden; }
+    .meter span { display:block; width:78%; height:100%; background:var(--lime); border-radius:inherit; }
+    .metric-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .metric { padding:15px; border-radius:13px; background:#244b38; }
+    .metric b { display:block; font-size:25px; letter-spacing:-.05em; }
+    .metric small { color:#b9c8bd; font-size:11px; }
+    .logos { border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:27px 0; }
+    .logos-inner { display:flex; align-items:center; justify-content:space-between; gap:22px; color:#899288; font-size:12px; font-weight:700; }
+    .logo-list { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:28px; color:#536056; font-size:17px; letter-spacing:-.04em; }
+    section { padding:104px 0; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:30px; margin-bottom:42px; }
+    h2 { max-width:650px; margin:15px 0 0; font-size:clamp(34px, 4.4vw, 54px); line-height:1.08; letter-spacing:-.06em; }
+    .section-head p { max-width:330px; color:var(--muted); line-height:1.65; font-size:14px; }
+    .features { background:#f0eee7; }
+    .feature-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; }
+    .feature { min-height:260px; padding:25px; background:var(--paper); border:1px solid var(--line); border-radius:16px; }
+    .feature-icon { width:42px; height:42px; display:grid; place-items:center; border-radius:12px; margin-bottom:53px; background:var(--lime); font-size:20px; }
+    .feature h3 { margin:0 0 9px; font-size:18px; letter-spacing:-.04em; }
+    .feature p { color:var(--muted); margin:0; font-size:13px; line-height:1.65; }
+    .how { display:grid; grid-template-columns:.8fr 1.2fr; gap:70px; align-items:center; }
+    .how-art { position:relative; min-height:355px; background:var(--orange); border-radius:24px; overflow:hidden; }
+    .orb { position:absolute; border-radius:50%; background:var(--lime); width:206px; height:206px; top:39px; left:49px; }
+    .orb::after { content:""; position:absolute; width:114px; height:114px; border-radius:50%; background:var(--green); left:95px; top:95px; }
+    .paper-note { position:absolute; width:190px; right:31px; bottom:32px; padding:17px; background:var(--paper); border-radius:10px; transform:rotate(-8deg); box-shadow:4px 8px 0 rgba(19,34,23,.16); font:12px/1.6 "DM Mono", monospace; }
+    .steps { display:grid; gap:11px; margin-top:30px; }
+    .step { display:grid; grid-template-columns:42px 1fr; gap:14px; padding:15px 0; border-top:1px solid var(--line); }
+    .step:last-child { border-bottom:1px solid var(--line); }
+    .num { width:29px; height:29px; display:grid; place-items:center; border-radius:50%; background:var(--green); color:var(--lime); font:11px "DM Mono", monospace; }
+    .step strong { display:block; font-size:14px; margin:3px 0 5px; }
+    .step span { font-size:13px; color:var(--muted); }
+    .testimonial { background:var(--green); color:white; text-align:center; }
+    .testimonial .eyebrow { color:#b9c8bd; }
+    .quote { max-width:850px; margin:24px auto 26px; font-size:clamp(27px,4vw,48px); line-height:1.18; letter-spacing:-.055em; }
+    .person { color:#c5d1c8; font-size:13px; }
+    .person b { color:var(--lime); }
+    .cta { padding:98px 0; }
+    .cta-box { padding:66px 7%; background:var(--lime); border-radius:25px; text-align:center; }
+    .cta-box h2 { margin:15px auto; max-width:650px; }
+    .cta-box p { max-width:480px; margin:0 auto 26px; color:#395146; font-size:15px; line-height:1.65; }
+    .cta-box .button { background:var(--green); }
+    footer { background:#102a1e; color:white; padding:55px 0 24px; }
+    .footer-top { display:flex; justify-content:space-between; gap:40px; padding-bottom:53px; }
+    .footer-top .brand { color:white; }
+    .footer-copy { max-width:280px; margin-top:14px; color:#a7b9ad; font-size:13px; line-height:1.6; }
+    .footer-links { display:grid; grid-template-columns:repeat(2, 120px); gap:13px 36px; align-content:start; color:#c8d4cc; font-size:13px; }
+    .footer-bottom { border-top:1px solid #315140; padding-top:23px; display:flex; justify-content:space-between; color:#9caf9f; font:11px "DM Mono", monospace; }
+    @media (max-width:760px) { .wrap { width:min(100% - 32px, 1120px); } .links { display:none; } .hero { padding:60px 0; } .hero-grid,.how { grid-template-columns:1fr; gap:42px; } .hero-card { max-width:390px; margin:0 auto; } .logos-inner,.section-head,.footer-top { align-items:flex-start; flex-direction:column; } .logo-list { justify-content:flex-start; gap:16px 24px; } section { padding:70px 0; } .feature-grid { grid-template-columns:1fr; } .feature { min-height:0; } .feature-icon { margin-bottom:28px; } .footer-bottom { gap:14px; flex-direction:column; } }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Northstar home">northstar<span></span></a>
+      <div class="links"><a href="#features">Why Northstar</a><a href="#process">How it works</a><a href="#stories">Stories</a></div>
+      <a class="nav-cta" href="#start">Start for free →</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">Build with clarity</span>
+          <h1>Make the next move your best one.</h1>
+          <p>Northstar brings your goals, projects, and people into one calm place — so every team can turn good intentions into real momentum.</p>
+          <div class="hero-actions"><a class="button" href="#start">Get started free <span>→</span></a><a class="button alt" href="#process">See how it works</a></div>
+        </div>
+        <aside class="hero-card" aria-label="Project progress overview">
+          <div class="card-top"><span>Q3 / PRODUCT</span><span>LIVE</span></div>
+          <div class="progress"><h3>Launch with confidence</h3><div class="meter"><span></span></div></div>
+          <div class="metric-row"><div class="metric"><b>78%</b><small>On track</small></div><div class="metric"><b>12</b><small>Days saved</small></div></div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="logos"><div class="wrap logos-inner"><span>MADE FOR TEAMS AT</span><div class="logo-list"><span>Onda</span><span>lemonade</span><span>wise</span><span>Folio</span></div></div></div>
+
+    <section id="features" class="features">
+      <div class="wrap"><div class="section-head"><div><span class="eyebrow">Less noise, more motion</span><h2>Everything meaningful, finally in view.</h2></div><p>Simple by design, powerful where it matters. Northstar replaces scattered status updates with a shared sense of direction.</p></div>
+      <div class="feature-grid"><article class="feature"><div class="feature-icon">↗</div><h3>Focus on outcomes</h3><p>Connect everyday work to the goals it supports, without adding another reporting ritual.</p></article><article class="feature"><div class="feature-icon">◌</div><h3>Find your rhythm</h3><p>Thoughtful check-ins keep plans current and conversations useful — at a pace that feels human.</p></article><article class="feature"><div class="feature-icon">✦</div><h3>Celebrate progress</h3><p>See the small wins that add up, give credit generously, and keep your team moving forward.</p></article></div></div>
+    </section>
+
+    <section id="process" class="wrap"><div class="how"><div class="how-art" aria-hidden="true"><div class="orb"></div><div class="paper-note">One clear direction.<br><br>Lots of small, thoughtful steps.</div></div><div><span class="eyebrow">A better way to work</span><h2>From first thought to finished work.</h2><div class="steps"><div class="step"><div class="num">01</div><div><strong>Set a north star</strong><span>Turn the important things into simple, shared objectives.</span></div></div><div class="step"><div class="num">02</div><div><strong>Make a path together</strong><span>Break work into visible steps that everyone understands.</span></div></div><div class="step"><div class="num">03</div><div><strong>Keep moving, together</strong><span>Stay aligned with lightweight updates that actually get read.</span></div></div></div></div></div></section>
+
+    <section id="stories" class="testimonial"><div class="wrap"><span class="eyebrow">A little love from customers</span><p class="quote">“Northstar gave our team the space to think clearly and the confidence to act quickly. It feels like a deep breath for our work.”</p><p class="person"><b>Rina Patel</b> · Head of Product, Folio</p></div></section>
+
+    <section id="start" class="cta wrap"><div class="cta-box"><span class="eyebrow">Start moving</span><h2>Your next chapter starts with one clear step.</h2><p>Bring your team’s best work into focus. It’s free to try, and it takes less than two minutes to begin.</p><a class="button" href="mailto:hello@northstar.example">Create your workspace →</a></div></section>
+  </main>
+
+  <footer><div class="wrap"><div class="footer-top"><div><a class="brand" href="#top">northstar<span></span></a><p class="footer-copy">A calmer home for ambitious work and the people who make it happen.</p></div><div class="footer-links"><a href="#features">Product</a><a href="#stories">Customers</a><a href="#process">Resources</a><a href="mailto:hello@northstar.example">Contact</a></div></div><div class="footer-bottom"><span>© 2026 NORTHSTAR, INC.</span><span>MADE FOR GOOD WORK.</span></div></div></footer>
+</body>
+</html>
